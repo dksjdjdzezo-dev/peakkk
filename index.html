@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Perfect Ivana ❤️</title>
+    <style>
+        :root { --main: #ff4d6d; --bg: #000; --text: #ffffff; }
+        body, html { margin:0; padding:0; height:100%; background: var(--bg); color: var(--text); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; overflow:hidden; }
+        
+        #lyrics-container {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            z-index: -1; opacity: 0.15; font-size: 1.8rem; pointer-events: none;
+            width: 90%; text-align: center; font-style: italic;
+        }
+
+        .page { position:absolute; width:100%; height:100%; display:none; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding: 20px; box-sizing: border-box; }
+        .active { display:flex; }
+
+        .counter { font-size: 5rem; font-weight: 900; color: var(--main); text-shadow: 0 0 30px var(--main); font-family: 'Courier New', monospace; }
+        .photo { width:280px; height:400px; border: 3px solid white; border-radius: 15px; object-fit: cover; box-shadow: 0 0 25px rgba(255,255,255,0.2); }
+        
+        .btn { background: none; color: white; border: 2px solid var(--main); padding: 12px 25px; border-radius: 25px; cursor: pointer; margin-top: 25px; font-weight: bold; transition: 0.4s; }
+        .btn:hover { background: var(--main); transform: scale(1.1); box-shadow: 0 0 15px var(--main); }
+
+        .flash { position:fixed; top:0; left:0; width:100%; height:100%; background:white; opacity:0; pointer-events:none; z-index:1000; transition: 0.2s; }
+        .shaking { animation: shake 0.1s infinite; }
+        @keyframes shake { 0% {transform:translate(3px,3px)} 50% {transform:translate(-3px,-3px)} }
+        
+        .fade-up { animation: fadeUp 5s forwards linear; }
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            20% { opacity: 1; transform: translateY(0); }
+            80% { opacity: 1; transform: translateY(-20px); }
+            100% { opacity: 0; transform: translateY(-50px); }
+        }
+
+        .heart-letter { max-width: 500px; line-height: 1.8; background: rgba(255,255,255,0.05); padding: 25px; border-radius: 20px; border: 1px solid #333; margin-bottom: 50px; }
+    </style>
+</head>
+<body>
+
+<div class="flash" id="flashLayer"></div>
+<div id="lyrics-container"></div>
+
+<audio id="bgMusic" loop>
+    <source src="https://files.catbox.moe/dm2eig.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Page 1: Wait -->
+<div class="page active" id="p1">
+    <p style="font-size: 1.5rem;">Wait...</p>
+    <button class="btn" onclick="startStory()">Wait for what?</button>
+</div>
+
+<!-- Page 2: Date -->
+<div class="page" id="p2">
+    <p style="font-size: 1.5rem;">What is the date today?</p>
+    <button class="btn" onclick="go(3)">I don't know, why?</button>
+</div>
+
+<!-- Page 3: Important -->
+<div class="page" id="p3">
+    <p style="font-size: 1.5rem;">Is there something important happening today...?</p>
+    <button class="btn" onclick="go(4)">Maybe?</button>
+</div>
+
+<!-- Page 4: Birthday Reveal -->
+<div class="page" id="p4">
+    <h1 style="color: var(--main); font-size: 2rem;">Oh! Today is the birthday of the best person in the world.</h1>
+    <p>The prettiest soul I've ever met in my entire life.</p>
+    <p style="font-size: 1.8rem; font-weight: bold;">Moja krásna Ivana ❤️</p>
+    <button class="btn" onclick="startRewind()">Show me her journey</button>
+</div>
+
+<!-- Page 5: The Rewind (2026 -> 2013) -->
+<div class="page" id="p5">
+    <div class="counter" id="rewindCounter">2026</div>
+    <div id="babySection" style="display:none">
+        <img src="https://files.catbox.moe/0vze1q.jpg" class="photo">
+        <p style="margin-top:20px; font-style: italic;">Look at this beautiful little girl...</p>
+        <p>Who would've thought that one day she would enter my life and change it forever?</p>
+        <button class="btn" id="holdBtn">HOLD TO SEE MAGIC</button>
+    </div>
+</div>
+
+<!-- Page 6: The Forward (2013 -> 2026) -->
+<div class="page" id="p6">
+    <div class="counter" id="forwardCounter">2013</div>
+    <div id="queenSection" style="display:none">
+        <img src="https://files.catbox.moe/1vd1sp.jpg" class="photo">
+        <h2 style="color: var(--main); margin-top: 20px;">2026: My Perfect Queen 👑</h2>
+        <p>You grew up to be the most amazing woman.</p>
+        <button class="btn" onclick="go(7)">Read my heart</button>
+    </div>
+</div>
+
+<!-- Page 7: Final Letter & Wish -->
+<div class="page" id="p7" style="overflow-y:auto; display: none; padding-top: 50px;">
+    <h2 style="color: var(--main);">Make a Birthday Wish ✨</h2>
+    <textarea id="wishInput" style="width:85%; height:100px; background: #111; color: white; border: 1px solid var(--main); border-radius:15px; padding:15px;" placeholder="Write your deepest wish here..."></textarea>
+    <button class="btn" onclick="saveWish()">Save Wish</button>
+
+    <div class="heart-letter" style="margin-top: 40px;">
+        <p><b>My Dearest Ivana,</b></p>
+        <p>Since January 1st, everything has changed for me. Even though we are thousands of miles apart, from Jordan to Slovakia, I feel your presence in every breath I take.</p>
+        <p>You aren't just my girlfriend; you are my peace, my home, and my greatest luck. Seeing how you grew from that cute little girl into the stunning queen you are today makes me so proud to be yours.</p>
+        <p><b>العمر كله يا بعد قلبي، يا أحلى وأغلى من دخل حياتي. ممتن لكل ثانية قضيتها معك، وإن شاء الله الجاي يكون أجمل وإحنا مع بعض.</b></p>
+        <p style="font-size: 1.2rem; color: var(--main);">Milujem ťa viac ako čokoľvek iné ❤️</p>
+    </div>
+</div>
+
+<script>
+    const music = document.getElementById('bgMusic');
+    const lyrics = [
+        "I found a love for me...", "Darling, just dive right in...", "Follow my lead...",
+        "I found a girl, beautiful and sweet...", "I never knew you were the someone waiting for me...",
+        "We were just kids when we fell in love...", "I will not give you up this time...",
+        "Darling, just kiss me slow...", "Your heart is all I own...", "In your eyes, you're holding mine..."
+    ];
+    let lyricIdx = 0;
+
+    function startStory() {
+        music.volume = 0.3; // تعيين مستوى الصوت
+        music.play();
+        go(2);
+        setInterval(showLyrics, 5000);
+    }
+
+    function showLyrics() {
+        const container = document.getElementById('lyrics-container');
+        container.innerHTML = `<p class="fade-up">${lyrics[lyricIdx]}</p>`;
+        lyricIdx = (lyricIdx + 1) % lyrics.length;
+    }
+
+    function go(id) {
+        document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+        const next = document.getElementById('p'+id);
+        next.style.display = 'flex';
+    }
+
+    function startRewind() {
+        go(5);
+        let yr = 2026;
+        let int = setInterval(() => {
+            document.getElementById('rewindCounter').innerText = yr;
+            if(yr <= 2013) {
+                clearInterval(int);
+                document.getElementById('rewindCounter').style.display = 'none';
+                document.getElementById('babySection').style.display = 'block';
+            }
+            yr--;
+        }, 70);
+    }
+
+    const holdBtn = document.getElementById('holdBtn');
+    let timer;
+    
+    // Hold Magic logic
+    const startAction = (e) => {
+        e.preventDefault();
+        holdBtn.classList.add('shaking');
+        timer = setTimeout(() => {
+            document.getElementById('flashLayer').style.opacity = '1';
+            setTimeout(() => {
+                document.getElementById('flashLayer').style.opacity = '0';
+                go(6);
+                startForward();
+            }, 300);
+        }, 2000);
+    };
+
+    const endAction = () => {
+        clearTimeout(timer);
+        holdBtn.classList.remove('shaking');
+    };
+
+    holdBtn.addEventListener('mousedown', startAction);
+    holdBtn.addEventListener('touchstart', startAction);
+    holdBtn.addEventListener('mouseup', endAction);
+    holdBtn.addEventListener('touchend', endAction);
+
+    function startForward() {
+        let yr = 2013;
+        let int = setInterval(() => {
+            document.getElementById('forwardCounter').innerText = yr;
+            if(yr >= 2026) {
+                clearInterval(int);
+                document.getElementById('forwardCounter').style.display = 'none';
+                document.getElementById('queenSection').style.display = 'block';
+            }
+            yr++;
+        }, 70);
+    }
+
+    function saveWish() {
+        const w = document.getElementById('wishInput').value;
+        if(w) {
+            localStorage.setItem('ivana_wish', w);
+            alert("Your wish is safe in my heart forever... ❤️");
+        }
+    }
+</script>
+</body>
+</html>
